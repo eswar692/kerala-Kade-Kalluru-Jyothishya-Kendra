@@ -21,7 +21,7 @@ import ImageView from "../Genaral/VideoView";
 
 const Home = () => {
   return (
-    <div className="flex flex-col   w-full h-full">
+    <div className="flex flex-col w-full h-full">
       <ImageView />
       <CardCarousel />
       <Problems />
@@ -37,7 +37,8 @@ const Home = () => {
 };
 
 export default Home;
-// Home Last Design
+
+/* ================= PROBLEMS ================= */
 const Problems = () => {
   const services = [
     {
@@ -58,34 +59,31 @@ const Problems = () => {
   ];
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto px-4">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto px-4 py-10">
       {services.map((item, index) => (
         <div
           key={index}
-          className="bg-gray-900 border border-gray-700 rounded-xl overflow-hidden"
+          className="bg-stone-900 border border-emerald-800/30 rounded-xl overflow-hidden shadow-lg shadow-black/30 hover:border-emerald-600/50 transition-colors duration-300"
         >
-          {/* Image */}
           <img
             src={item.img}
             alt={item.title}
             className="w-full h-56 object-cover"
           />
-
-          {/* Content */}
-          <div className="p-4 text-center">
-            <h3 className="text-lg font-bold text-white montserrat">
+          <div className="p-5 text-center">
+            <h3 className="text-lg font-serif font-bold text-stone-100 tracking-widest uppercase">
               {item.title}
             </h3>
-
-            <p className="text-sm text-gray-300 mt-2">{item.desc}</p>
-
+            <p className="text-sm text-stone-400 font-light tracking-wide mt-2">
+              {item.desc}
+            </p>
             <a
               href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20consultation%20services.`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-block mt-4"
             >
-              <button className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-full text-sm font-semibold transition">
+              <button className="bg-emerald-700 hover:bg-emerald-600 text-stone-100 px-6 py-2 rounded-full text-sm font-serif tracking-widest uppercase transition-colors duration-300 shadow-md shadow-emerald-900/40">
                 WhatsApp
               </button>
             </a>
@@ -96,52 +94,50 @@ const Problems = () => {
   );
 };
 
+/* ================= ABOUT SECTION ================= */
 const AboutSection = () => {
   return (
-    <section className="relative py-20 px-6 bg-gradient-to-b from-purple-50 via-pink-50 to-orange-50 overflow-hidden">
-      {/* Background Abstract Shapes */}
-      <div className="absolute -top-32 -left-32 w-96 h-96 bg-purple-300/30 rounded-full blur-3xl animate-pulse pointer-events-none"></div>
-      <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-pink-300/30 rounded-full blur-3xl animate-pulse pointer-events-none"></div>
+    <section className="relative py-20 px-6 bg-gradient-to-b from-stone-950 via-neutral-900 to-stone-950 overflow-hidden">
+      <div className="absolute -top-32 -left-32 w-96 h-96 bg-emerald-900/20 rounded-full blur-3xl pointer-events-none"></div>
+      <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-emerald-950/30 rounded-full blur-3xl pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center relative z-10">
         {/* Left Side Content */}
         <div className="space-y-6 md:pr-6 text-center md:text-left">
-          <button className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white px-6 py-3 rounded-full text-sm md:text-base font-semibold montserrat shadow-lg hover:scale-105 transition-transform duration-300">
+          <button className="border border-emerald-700/50 text-emerald-400 px-6 py-3 rounded-full text-sm font-serif tracking-widest uppercase shadow-md shadow-emerald-900/20 hover:bg-emerald-900/20 transition-colors duration-300">
             About Our Services
           </button>
 
-          <h2 className="text-4xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 montserrat drop-shadow-lg">
+          <h2 className="text-xl md:text-3xl font-serif font-bold text-stone-100 tracking-widest uppercase">
             {company_name}
           </h2>
 
-          <p className="text-gray-800 leading-relaxed text-lg md:text-xl open-sans">
-            <span className="font-bold text-purple-600">{company_name}</span>{" "}
+          <p className="text-stone-400 leading-relaxed text-lg font-light tracking-wide">
+            <span className="text-emerald-400 font-medium">{company_name}</span>{" "}
             offers professional consultation and advisory services designed to
             support individuals in making informed life decisions with clarity
             and confidence.
           </p>
 
-          <p className="text-gray-700 leading-relaxed text-lg md:text-xl">
+          <p className="text-stone-400 leading-relaxed text-lg font-light tracking-wide">
             Our approach focuses on structured discussion, thoughtful
-            perspective, and practical guidance tailored to each client’s
+            perspective, and practical guidance tailored to each client's
             situation. Sessions are conducted with professionalism,
             confidentiality, and respect.
           </p>
 
-          {/* Call to Action */}
           <div className="mt-6 flex flex-wrap gap-4 justify-center md:justify-start">
             <a
               href={`tel:${phone_number}`}
-              className="flex items-center gap-2 bg-gradient-to-r from-red-500 via-pink-500 to-purple-500 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:scale-105 transition-transform duration-300"
+              className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-stone-100 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm shadow-lg shadow-emerald-900/40 transition-colors duration-300"
             >
               Contact Us
             </a>
-
             <a
               href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20consultation%20services.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-gradient-to-r from-green-500 via-teal-500 to-cyan-500 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:scale-105 transition-transform duration-300"
+              className="flex items-center gap-2 border border-emerald-700/50 text-emerald-400 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm hover:bg-emerald-900/20 transition-colors duration-300"
             >
               WhatsApp
             </a>
@@ -152,12 +148,12 @@ const AboutSection = () => {
         <div className="flex justify-center relative">
           <div className="relative w-full max-w-md">
             <img
-              src="https://i.pinimg.com/1200x/2b/7e/f6/2b7ef69aef08f4f9ec85e1f37984332a.jpg"
+              src="https://i.pinimg.com/736x/80/83/0b/80830b2e4eb5bdf0e504339397ca3f61.jpg"
               alt="Consultation Services Banner"
-              className="w-full h-[420px] rounded-3xl object-cover shadow-2xl transform hover:scale-105 transition-transform duration-500"
+              className="w-full h-[420px] rounded-2xl object-cover shadow-2xl shadow-black/50 border border-emerald-800/30 hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-purple-300/40 blur-3xl rounded-full animate-pulse"></div>
-            <div className="absolute -top-6 -left-6 w-24 h-24 bg-pink-300/40 blur-3xl rounded-full animate-pulse"></div>
+            <div className="absolute -bottom-6 -right-6 w-24 h-24 bg-emerald-900/30 blur-3xl rounded-full"></div>
+            <div className="absolute -top-6 -left-6 w-24 h-24 bg-stone-800/40 blur-3xl rounded-full"></div>
           </div>
         </div>
       </div>
@@ -165,6 +161,7 @@ const AboutSection = () => {
   );
 };
 
+/* ================= CONSULTATION SERVICES ================= */
 const ConsultationServices = () => {
   const services = [
     {
@@ -190,47 +187,41 @@ const ConsultationServices = () => {
   ];
 
   return (
-    <section className="relative py-20 bg-gradient-to-b from-purple-900 via-indigo-900 to-black overflow-hidden">
-      {/* Decorative Background Aura */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-pink-500/30 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-yellow-400/20 rounded-full blur-3xl animate-pulse"></div>
+    <section className="relative py-20 bg-gradient-to-b from-neutral-900 via-stone-950 to-neutral-900 overflow-hidden">
+      <div className="absolute top-0 left-0 w-72 h-72 bg-emerald-900/15 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-stone-800/30 rounded-full blur-3xl"></div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 text-center">
-        {/* Title */}
-        <h2 className="text-3xl md:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-yellow-300 to-red-400 drop-shadow-lg montserrat mb-14">
+        <h2 className="text-3xl md:text-5xl font-serif font-bold text-stone-100 tracking-widest uppercase drop-shadow-lg mb-4">
           Our Consultation Services
         </h2>
+        <div className="w-16 h-[1px] bg-emerald-500 mx-auto mb-14"></div>
 
-        {/* Cards Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           {services.map((service, idx) => (
             <div
               key={idx}
-              className="group relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-3xl overflow-hidden shadow-lg hover:shadow-pink-500/40 hover:scale-[1.03] transition-all duration-500"
+              className="group relative bg-stone-900/80 border border-emerald-800/30 rounded-2xl overflow-hidden shadow-lg hover:border-emerald-600/50 hover:shadow-emerald-900/30 hover:scale-[1.03] transition-all duration-500"
             >
-              {/* Image */}
               <div className="relative overflow-hidden">
                 <img
                   src={service.img}
                   alt={service.title}
                   className="w-full h-56 object-cover transform group-hover:scale-110 transition duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent"></div>
               </div>
 
-              {/* Content */}
               <div className="p-6 space-y-4 text-center">
-                <h3 className="text-xl font-bold text-yellow-300 montserrat drop-shadow-md">
+                <h3 className="text-lg font-serif font-bold text-stone-100 tracking-widest uppercase">
                   {service.title}
                 </h3>
-                <p className="text-gray-200 text-sm leading-relaxed open-sans">
+                <p className="text-stone-400 text-sm leading-relaxed font-light tracking-wide">
                   {service.desc}
                 </p>
-
-                {/* Contact Button */}
                 <a href={`tel:${phone_number}`}>
-                  <button className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-gradient-to-r from-pink-500 via-red-500 to-orange-500 text-white font-semibold shadow-lg hover:shadow-pink-500/50 hover:scale-105 transition-all duration-300 montserrat">
-                    <Phone className="w-5 h-5" /> Contact Us
+                  <button className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-emerald-700 hover:bg-emerald-600 text-stone-100 font-serif text-sm tracking-widest uppercase shadow-md shadow-emerald-900/40 transition-colors duration-300">
+                    <Phone className="w-4 h-4" /> Contact Us
                   </button>
                 </a>
               </div>
@@ -242,6 +233,7 @@ const ConsultationServices = () => {
   );
 };
 
+/* ================= CONSULTATION SERVICES MODERN ================= */
 const ConsultationServicesModern = () => {
   const services = [
     {
@@ -263,31 +255,29 @@ const ConsultationServicesModern = () => {
   ];
 
   return (
-    <section className="py-16 px-4 bg-gradient-to-b from-gray-950 to-gray-900">
+    <section className="py-16 px-4 bg-gradient-to-b from-stone-950 to-neutral-900">
       <div className="max-w-7xl mx-auto">
-        {/* Heading */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-3xl md:text-4xl font-extrabold text-white text-center mb-12 montserrat"
+          className="text-3xl md:text-4xl font-serif font-bold text-stone-100 text-center mb-2 tracking-widest uppercase"
         >
           Our Consultation Services
         </motion.h2>
+        <div className="w-16 h-[1px] bg-emerald-500 mx-auto mb-12"></div>
 
-        {/* Cards */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {services.map((service, idx) => (
             <motion.div
               key={idx}
               whileHover={{ y: -6 }}
               transition={{ type: "spring", stiffness: 200, damping: 18 }}
-              className="bg-gray-900 border border-gray-800 rounded-2xl 
-                shadow-md hover:shadow-purple-500/20 
+              className="bg-stone-900 border border-emerald-800/30 rounded-2xl
+                shadow-md hover:border-emerald-600/50 hover:shadow-emerald-900/20
                 transition-all duration-300 overflow-hidden"
             >
-              {/* Image */}
               <div className="h-48 w-full overflow-hidden">
                 <img
                   src={service.img}
@@ -295,19 +285,16 @@ const ConsultationServicesModern = () => {
                   className="w-full h-full object-cover hover:scale-110 transition-transform duration-500"
                 />
               </div>
-
-              {/* Content */}
               <div className="p-5 text-center">
-                <h3 className="text-lg font-semibold text-white montserrat">
+                <h3 className="text-base font-serif font-bold text-stone-100 tracking-widest uppercase">
                   {service.title}
                 </h3>
-
                 <a href={`tel:${phone_number}`}>
                   <button
-                    className="mt-4 w-full flex items-center justify-center gap-2 
-                      bg-purple-600 hover:bg-purple-700 
-                      text-white text-sm font-semibold 
-                      py-2.5 rounded-full transition-colors duration-300"
+                    className="mt-4 w-full flex items-center justify-center gap-2
+                    bg-emerald-700 hover:bg-emerald-600
+                    text-stone-100 text-sm font-serif tracking-widest uppercase
+                    py-2.5 rounded-full transition-colors duration-300 shadow-md shadow-emerald-900/30"
                   >
                     <Phone className="w-4 h-4" />
                     Contact Us
@@ -322,98 +309,83 @@ const ConsultationServicesModern = () => {
   );
 };
 
+/* ================= ALL SERVICES MODERN ================= */
 const AllServicesModern = () => {
   const services = [
     {
       title: "Relationship Consultation",
       icon: Heart,
       desc: "Professional consultation focused on communication, understanding, and strengthening personal relationships.",
-      gradient: "from-pink-500 via-rose-500 to-red-500",
     },
     {
       title: "Legal Consultation Support",
       icon: Scale,
       desc: "Advisory sessions to discuss documentation, process awareness, and structured decision planning.",
-      gradient: "from-yellow-400 via-orange-500 to-red-500",
     },
     {
       title: "Family Advisory",
       icon: Users,
       desc: "Confidential discussions aimed at improving dialogue and harmony within families.",
-      gradient: "from-green-400 via-emerald-500 to-teal-500",
     },
     {
       title: "Business Consultation",
       icon: Briefcase,
       desc: "Strategic advisory sessions focused on planning, growth direction, and professional development.",
-      gradient: "from-blue-500 via-indigo-500 to-purple-600",
     },
     {
       title: "Personal Growth Guidance",
       icon: Users,
       desc: "Supportive sessions to help individuals reflect, plan, and make informed life decisions.",
-      gradient: "from-fuchsia-500 via-pink-500 to-rose-500",
     },
     {
       title: "Wellness & Lifestyle Consultation",
       icon: Sparkles,
       desc: "Structured conversations centered on balance, clarity, and thoughtful goal setting.",
-      gradient: "from-purple-500 via-violet-500 to-indigo-500",
     },
   ];
 
   return (
-    <section className="py-20 px-4 bg-gradient-to-br from-black via-gray-900 to-black">
+    <section className="py-20 px-4 bg-gradient-to-br from-stone-950 via-neutral-900 to-stone-950">
       <div className="max-w-7xl mx-auto">
-        {/* Heading */}
         <motion.h2
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-extrabold text-center mb-16 
-            bg-gradient-to-r from-pink-400 via-yellow-400 to-purple-500 
-            bg-clip-text text-transparent montserrat"
+          className="text-4xl md:text-5xl font-serif font-bold text-center mb-3
+            text-stone-100 tracking-widest uppercase"
         >
           Our Consultation Services
         </motion.h2>
+        <div className="w-16 h-[1px] bg-emerald-500 mx-auto mb-16"></div>
 
-        {/* Grid */}
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service, id) => (
             <motion.div
               key={id}
               whileHover={{ y: -8 }}
               transition={{ type: "spring", stiffness: 180 }}
-              className={`relative rounded-3xl p-1 bg-gradient-to-br ${service.gradient}`}
+              className="relative rounded-2xl p-[1px] bg-emerald-800/30 hover:bg-emerald-600/40 transition-colors duration-300"
             >
-              {/* Inner Card */}
-              <div className="h-full rounded-3xl bg-gray-950 p-8 text-center shadow-xl">
-                {/* Icon */}
+              <div className="h-full rounded-2xl bg-stone-900 p-8 text-center shadow-xl">
                 <div
-                  className={`mx-auto mb-6 w-20 h-20 rounded-full 
-                    flex items-center justify-center 
-                    bg-gradient-to-br ${service.gradient} shadow-lg`}
+                  className="mx-auto mb-6 w-16 h-16 rounded-full
+                  flex items-center justify-center
+                  bg-emerald-900/50 border border-emerald-700/50 shadow-lg shadow-emerald-900/30"
                 >
-                  <service.icon className="w-10 h-10 text-white" />
+                  <service.icon className="w-8 h-8 text-emerald-400" />
                 </div>
-
-                {/* Title */}
-                <h3 className="text-2xl font-bold text-white mb-3 montserrat">
+                <h3 className="text-xl font-serif font-bold text-stone-100 mb-3 tracking-widest uppercase">
                   {service.title}
                 </h3>
-
-                {/* Description */}
-                <p className="text-gray-300 text-sm leading-relaxed mb-6 open-sans">
+                <p className="text-stone-400 text-sm leading-relaxed mb-6 font-light tracking-wide">
                   {service.desc}
                 </p>
-
-                {/* Button */}
                 <a href={`tel:${phone_number}`}>
                   <button
-                    className={`w-full py-3 rounded-full font-semibold text-white
-                      bg-gradient-to-r ${service.gradient}
-                      hover:brightness-110 transition-all duration-300`}
+                    className="w-full py-3 rounded-full font-serif font-semibold text-stone-100 text-sm
+                    bg-emerald-700 hover:bg-emerald-600
+                    tracking-widest uppercase transition-colors duration-300 shadow-md shadow-emerald-900/40"
                   >
                     Contact Us
                   </button>
@@ -427,11 +399,12 @@ const AllServicesModern = () => {
   );
 };
 
+/* ================= HOME LAST DESIGN ================= */
 function HomeLastDesign() {
   return (
-    <section className="mt-2 mb-2 relative bg-gradient-to-br from-purple-900 via-indigo-900 to-black py-20 px-6 overflow-hidden">
-      {/* Stars background overlay */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-20"></div>
+    <section className="mt-2 mb-2 relative bg-gradient-to-br from-stone-950 via-neutral-900 to-stone-950 py-20 px-6 overflow-hidden border-y border-emerald-800/30">
+      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-5"></div>
+      <div className="absolute -inset-4 top-0 left-0 w-72 h-72 bg-emerald-900/15 rounded-full blur-3xl"></div>
 
       <div className="relative max-w-7xl mx-auto grid md:grid-cols-2 gap-14 items-center">
         {/* Left Side - Image */}
@@ -441,14 +414,13 @@ function HomeLastDesign() {
           transition={{ duration: 0.8 }}
           className="flex justify-center relative"
         >
-          <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-pink-500 via-purple-500 to-yellow-400 blur-3xl opacity-40 animate-pulse"></div>
-          <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl border-4 border-yellow-400/60 backdrop-blur-xl">
+          <div className="absolute -inset-4 rounded-full bg-emerald-900/20 blur-3xl"></div>
+          <div className="relative w-80 h-80 md:w-96 md:h-96 rounded-full overflow-hidden shadow-2xl border-2 border-emerald-600/40">
             <img
               src="https://i.pinimg.com/1200x/3d/ef/55/3def558579612a517065a7c48310e918.jpg"
               alt={person_name}
               className="w-full h-full object-cover hover:scale-110 transition-transform duration-700"
             />
-            <div className="absolute inset-0 rounded-full border-4 border-pink-400/40 animate-spin-slow"></div>
           </div>
         </motion.div>
 
@@ -459,44 +431,41 @@ function HomeLastDesign() {
           transition={{ duration: 0.8 }}
           className="space-y-6 text-center md:text-left"
         >
-          <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-yellow-300 via-pink-400 to-red-500 bg-clip-text text-transparent drop-shadow-lg montserrat">
-            <Sparkles className="inline w-8 h-8 text-yellow-300 animate-pulse mr-2" />
+          <h2 className="text-4xl md:text-5xl font-serif font-bold text-stone-100 tracking-widest uppercase">
+            <Sparkles className="inline w-7 h-7 text-emerald-400 mr-2" />
             {person_name}
           </h2>
 
-          <h3 className="text-lg md:text-2xl font-semibold text-gray-200 montserrat">
+          <h3 className="text-lg md:text-xl font-serif font-medium text-emerald-400 tracking-widest uppercase">
             Professional Consultation & Advisory Services
           </h3>
 
-          <p className="text-gray-300 leading-relaxed text-base open-sans">
+          <p className="text-stone-400 leading-relaxed text-base font-light tracking-wide">
             {person_name} offers structured consultation sessions focused on
             thoughtful discussion, clarity, and informed decision-making.
             Services are provided with professionalism, confidentiality, and
-            respect for each individual’s situation.
+            respect for each individual's situation.
           </p>
 
-          {/* Contact Section */}
           <div className="flex flex-wrap gap-4 justify-center md:justify-start pt-3">
             <a
               href={`tel:${phone_number}`}
-              className="flex items-center gap-2 bg-gradient-to-r from-red-500 via-pink-600 to-purple-600 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-pink-400/60 hover:scale-105 transition-all duration-300"
+              className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600 text-stone-100 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm shadow-lg shadow-emerald-900/40 transition-colors duration-300"
             >
-              <Phone size={20} /> Contact Us
+              <Phone size={18} /> Contact Us
             </a>
-
             <a
               href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20consultation%20services.`}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 bg-gradient-to-r from-green-400 via-emerald-500 to-teal-600 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-green-400/60 hover:scale-105 transition-all duration-300"
+              className="flex items-center gap-2 border border-emerald-700/50 text-emerald-400 px-6 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm hover:bg-emerald-900/20 transition-colors duration-300"
             >
-              <MessageCircle size={20} /> WhatsApp
+              <MessageCircle size={18} /> WhatsApp
             </a>
           </div>
 
-          {/* Professional Note */}
-          <p className="mt-5 text-yellow-300 font-semibold tracking-wide text-sm md:text-base poppins">
-            Confidential | Professional | Client-Focused
+          <p className="mt-5 text-emerald-500 font-serif tracking-widest text-sm uppercase border-t border-emerald-800/30 pt-4">
+            Confidential · Professional · Client-Focused
           </p>
         </motion.div>
       </div>

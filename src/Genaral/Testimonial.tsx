@@ -32,18 +32,32 @@ export default function Testimonials() {
   );
 
   return (
-    <section className="relative bg-gradient-to-br from-purple-50 via-pink-50 to-yellow-50 py-20 px-6 overflow-hidden">
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10"></div>
+    <section className="relative bg-gradient-to-br from-stone-950 via-neutral-900 to-stone-950 py-20 px-6 overflow-hidden border-t border-emerald-800/30">
+      {/* Subtle texture */}
+      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-5"></div>
+
+      {/* Background glows */}
+      <div className="absolute top-10 left-10 w-64 h-64 bg-emerald-900/15 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-stone-800/20 rounded-full blur-3xl"></div>
 
       <div className="relative max-w-7xl mx-auto text-center">
+        {/* Eyebrow */}
+        <p className="text-emerald-400 font-serif text-xs tracking-[0.3em] uppercase mb-3">
+          Client Experiences
+        </p>
+
         {/* Heading */}
-        <h2 className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-red-600 via-pink-600 to-orange-500 bg-clip-text text-transparent drop-shadow-lg">
+        <h2 className="text-4xl md:text-5xl font-serif font-bold text-stone-100 tracking-widest uppercase">
           What Our Clients Say
         </h2>
-        <p className="mt-4 text-gray-700 text-lg max-w-2xl mx-auto">
+
+        {/* Divider */}
+        <div className="w-16 h-[1px] bg-emerald-500 mx-auto my-5"></div>
+
+        <p className="text-stone-400 font-light tracking-wide text-base max-w-2xl mx-auto">
           Experiences shared by individuals who attended consultation sessions
-          with <span className="font-semibold text-red-600">{person_name}</span>
-          .
+          with{" "}
+          <span className="text-emerald-400 font-medium">{person_name}</span>.
         </p>
 
         {/* Carousel */}
@@ -54,23 +68,45 @@ export default function Testimonials() {
                 key={i}
                 className="flex-[0_0_100%] sm:flex-[0_0_50%] md:flex-[0_0_33%]"
               >
-                <div className="relative group bg-white/60 backdrop-blur-lg rounded-3xl shadow-2xl p-8 hover:shadow-pink-400/50 hover:scale-105 transition-all duration-500 border border-pink-200 h-full flex flex-col items-center">
-                  <div className="relative w-24 h-24 mb-4 rounded-full overflow-hidden border-4 border-red-500 shadow-lg">
+                <div
+                  className="relative group bg-stone-900 border border-emerald-800/30
+                  rounded-2xl shadow-lg shadow-black/30 p-8
+                  hover:border-emerald-600/50 hover:shadow-emerald-900/20
+                  transition-all duration-500 h-full flex flex-col items-center"
+                >
+                  {/* Avatar */}
+                  <div
+                    className="relative w-20 h-20 mb-5 rounded-full overflow-hidden
+                    border-2 border-emerald-600/50 shadow-md shadow-emerald-900/30"
+                  >
                     <img
                       src={t.image}
                       alt={t.name}
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                   </div>
 
-                  <h3 className="text-xl font-bold text-gray-900">{t.name}</h3>
-                  <span className="text-sm text-gray-500">{t.location}</span>
+                  {/* Name & Location */}
+                  <h3 className="font-serif font-bold text-stone-100 tracking-widest uppercase text-base">
+                    {t.name}
+                  </h3>
+                  <span className="text-xs text-emerald-500 tracking-widest uppercase font-light mt-1">
+                    {t.location}
+                  </span>
 
-                  <p className="mt-4 text-gray-800 italic leading-relaxed text-center">
+                  {/* Hairline divider */}
+                  <div className="w-8 h-[1px] bg-emerald-700/50 my-4"></div>
+
+                  {/* Testimonial text */}
+                  <p className="text-stone-400 font-light tracking-wide leading-relaxed text-sm text-center italic">
                     "{t.text}"
                   </p>
 
-                  <Quote className="absolute top-4 right-4 w-8 h-8 text-pink-200 group-hover:scale-110 transition-transform" />
+                  {/* Quote icon */}
+                  <Quote
+                    className="absolute top-5 right-5 w-6 h-6 text-emerald-800/60
+                    group-hover:text-emerald-600/60 transition-colors duration-300"
+                  />
                 </div>
               </div>
             ))}
@@ -78,7 +114,7 @@ export default function Testimonials() {
         </div>
 
         {/* Compliance Note */}
-        <p className="mt-10 text-sm text-gray-500 max-w-3xl mx-auto">
+        <p className="mt-10 text-xs text-stone-600 font-light tracking-wide max-w-3xl mx-auto">
           Testimonials reflect individual experiences. Outcomes may vary based
           on personal circumstances.
         </p>

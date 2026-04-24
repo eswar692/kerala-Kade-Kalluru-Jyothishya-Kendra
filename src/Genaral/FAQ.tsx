@@ -41,35 +41,53 @@ export default function FAQ() {
   };
 
   return (
-    <section className="relative py-24 px-6 bg-gradient-to-br from-purple-900 via-indigo-900 to-black text-white overflow-hidden">
-      <div className="absolute top-10 left-10 w-64 h-64 bg-purple-500/30 rounded-full blur-3xl animate-pulse"></div>
-      <div className="absolute bottom-10 right-10 w-72 h-72 bg-pink-500/20 rounded-full blur-3xl animate-ping"></div>
+    <section className="relative py-24 px-6 bg-gradient-to-br from-stone-950 via-neutral-900 to-stone-950 overflow-hidden border-t border-emerald-800/30">
+      {/* Background Glows */}
+      <div className="absolute top-10 left-10 w-64 h-64 bg-emerald-900/15 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-10 right-10 w-72 h-72 bg-stone-800/20 rounded-full blur-3xl"></div>
 
       <div className="relative max-w-5xl mx-auto">
         {/* Heading */}
-        <h2 className="text-4xl md:text-6xl font-extrabold text-center text-transparent bg-clip-text bg-gradient-to-r from-pink-400 via-red-400 to-yellow-300 drop-shadow-lg">
+        <p className="text-center text-emerald-400 font-serif text-xs tracking-[0.3em] uppercase mb-3">
+          Have Questions?
+        </p>
+        <h2 className="text-4xl md:text-5xl font-serif font-bold text-center text-stone-100 tracking-widest uppercase">
           Frequently Asked Questions
         </h2>
-        <p className="text-center text-gray-300 mt-4 text-lg">
+
+        {/* Divider */}
+        <div className="w-16 h-[1px] bg-emerald-500 mx-auto my-5"></div>
+
+        <p className="text-center text-stone-400 font-light tracking-wide text-base">
           Quick answers to help you understand our consultation services better.
         </p>
 
         {/* FAQ List */}
-        <div className="mt-16 space-y-6">
+        <div className="mt-14 space-y-4">
           {faqs.map((faq, index) => (
             <div
               key={index}
-              className="group rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 shadow-xl overflow-hidden transition-all hover:scale-[1.02] shadow-pink-500/30"
+              className={`rounded-2xl bg-stone-900 border transition-all duration-300 overflow-hidden shadow-md shadow-black/20
+                ${
+                  openIndex === index
+                    ? "border-emerald-600/50 shadow-emerald-900/20"
+                    : "border-emerald-800/30 hover:border-emerald-700/50"
+                }`}
             >
               <button
                 onClick={() => toggleFAQ(index)}
-                className="w-full flex justify-between items-center px-6 py-5 text-left text-xl font-semibold text-white transition-all group-hover:text-pink-400"
+                className="w-full flex justify-between items-center px-6 py-5 text-left"
               >
-                {faq.question}
+                <span
+                  className={`font-serif text-base md:text-lg tracking-wide transition-colors duration-300
+                    ${openIndex === index ? "text-emerald-400" : "text-stone-100"}`}
+                >
+                  {faq.question}
+                </span>
                 {openIndex === index ? (
-                  <ChevronUp className="w-6 h-6 text-pink-400" />
+                  <ChevronUp className="w-5 h-5 text-emerald-400 flex-shrink-0 ml-4" />
                 ) : (
-                  <ChevronDown className="w-6 h-6 text-pink-400" />
+                  <ChevronDown className="w-5 h-5 text-stone-500 flex-shrink-0 ml-4" />
                 )}
               </button>
 
@@ -80,7 +98,9 @@ export default function FAQ() {
                     : "max-h-0 opacity-0"
                 }`}
               >
-                <div className="px-6 pb-6 text-gray-200 leading-relaxed">
+                {/* Answer top border */}
+                <div className="mx-6 h-[1px] bg-emerald-800/40"></div>
+                <div className="px-6 py-5 text-stone-400 leading-relaxed font-light tracking-wide text-sm">
                   {faq.answer}
                 </div>
               </div>
@@ -95,8 +115,13 @@ export default function FAQ() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <button className="flex items-center gap-3 bg-gradient-to-r from-pink-500 to-purple-600 text-white font-semibold py-4 px-8 rounded-full shadow-lg hover:scale-105 hover:shadow-pink-400/50 transition-all duration-300">
-              <MessageCircle className="w-6 h-6" />
+            <button
+              className="flex items-center gap-3 bg-emerald-700 hover:bg-emerald-600
+              text-stone-100 font-serif font-semibold text-sm
+              tracking-widest uppercase py-4 px-8 rounded-full
+              shadow-lg shadow-emerald-900/40 transition-colors duration-300"
+            >
+              <MessageCircle className="w-5 h-5" />
               Contact For Consultation
             </button>
           </a>

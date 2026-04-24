@@ -47,8 +47,8 @@ const CardCarousel = () => {
     <section className="relative w-full max-w-7xl mx-auto py-16 px-4 overflow-hidden">
       {/* Background Glow */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-10 left-10 w-32 h-32 bg-yellow-300/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-16 right-16 w-40 h-40 bg-pink-400/10 rounded-full blur-3xl animate-pulse"></div>
+        <div className="absolute top-10 left-10 w-32 h-32 bg-emerald-900/20 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-16 right-16 w-40 h-40 bg-stone-700/20 rounded-full blur-3xl"></div>
       </div>
 
       {/* Embla Carousel */}
@@ -59,41 +59,59 @@ const CardCarousel = () => {
               key={i}
               className="flex-[0_0_100%] sm:flex-[0_0_50%] md:flex-[0_0_33%]"
             >
-              <div className="relative group bg-gradient-to-tr from-purple-900/80 via-indigo-800/80 to-black/80 border border-white/20 rounded-3xl shadow-2xl p-8 flex flex-col items-center text-center hover:scale-105 transition-transform duration-500">
+              <div
+                className="relative group bg-stone-900 border border-emerald-800/30
+                rounded-2xl shadow-xl shadow-black/30 p-8 flex flex-col items-center text-center
+                hover:border-emerald-600/50 hover:shadow-emerald-900/20
+                transition-all duration-500"
+              >
                 {/* Card Image */}
-                <div className="absolute -top-10 w-28 h-28 rounded-full border-4 border-yellow-400 shadow-xl overflow-hidden z-20">
+                <div
+                  className="absolute -top-10 w-24 h-24 rounded-full
+                  border-2 border-emerald-600/50 shadow-lg shadow-emerald-900/30
+                  overflow-hidden z-20"
+                >
                   <img
                     src={card.img}
                     alt={card.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                   />
                 </div>
 
+                {/* Decorative hairline under image */}
+                <div className="mt-16 w-8 h-[1px] bg-emerald-500/60 mb-4 z-30"></div>
+
                 {/* Text */}
-                <div className="mt-20 z-30">
-                  <h3 className="text-2xl font-extrabold text-yellow-300 mb-3 montserrat">
+                <div className="z-30">
+                  <h3 className="text-lg font-serif font-bold text-stone-100 mb-3 tracking-widest uppercase">
                     {card.title}
                   </h3>
-                  <p className="text-gray-100/90 text-sm md:text-base open-sans leading-relaxed">
+                  <p className="text-stone-400 text-sm leading-relaxed font-light tracking-wide">
                     {card.desc}
                   </p>
                 </div>
 
                 {/* Buttons */}
-                <div className="mt-6 flex gap-4 z-30">
+                <div className="mt-6 flex gap-3 z-30">
                   <a
                     href={`tel:${phone_number}`}
-                    className="bg-gradient-to-r from-yellow-400 via-orange-500 to-red-500 text-white px-5 py-2 rounded-full flex items-center gap-2 shadow-md hover:scale-105 transition"
+                    className="flex items-center gap-2 bg-emerald-700 hover:bg-emerald-600
+                    text-stone-100 px-5 py-2 rounded-full
+                    font-serif text-xs tracking-widest uppercase
+                    shadow-md shadow-emerald-900/40 transition-colors duration-300"
                   >
-                    <Phone size={18} /> Contact
+                    <Phone size={14} /> Contact
                   </a>
                   <a
                     href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20consultation%20services.`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-5 py-2 rounded-full flex items-center gap-2 shadow-md hover:scale-105 transition"
+                    className="flex items-center gap-2 border border-emerald-700/50
+                    text-emerald-400 px-5 py-2 rounded-full
+                    font-serif text-xs tracking-widest uppercase
+                    hover:bg-emerald-900/20 transition-colors duration-300"
                   >
-                    <MessageCircle size={18} /> WhatsApp
+                    <MessageCircle size={14} /> WhatsApp
                   </a>
                 </div>
               </div>

@@ -5,7 +5,7 @@ import { company_name, phone_number, whatsapp_number } from "./secrete";
 
 const Header = () => {
   return (
-    <header className="w-full bg-gradient-to-r from-indigo-950 via-purple-950 to-fuchsia-950 border-b border-white/10">
+    <header className="w-full bg-gradient-to-r from-stone-950 via-neutral-900 to-stone-950 border-b border-emerald-800/40 shadow-lg shadow-black/30">
       <div className="w-full md:w-[90%] mx-auto">
         <Logo />
       </div>
@@ -24,11 +24,11 @@ const Logo = () => (
       <div className="flex items-start gap-4 md:gap-6">
         {/* Logo Image */}
         <div
-          className="w-14 h-14 md:w-20 md:h-20 rounded-2xl overflow-hidden 
-          border border-yellow-400 shadow-lg"
+          className="w-14 h-14 md:w-20 md:h-20 rounded-xl overflow-hidden 
+          border-2 border-emerald-500/60 shadow-lg shadow-emerald-900/40"
         >
           <img
-            src="https://i.pinimg.com/1200x/28/9c/2e/289c2e010fbf9b1e4cba8bab99aa9ed1.jpg"
+            src="https://i.pinimg.com/736x/00/a3/73/00a373f84f5bb7778ab002feff728718.jpg"
             alt="Company Logo"
             className="w-full h-full object-cover hover:scale-110 transition duration-500"
           />
@@ -37,27 +37,27 @@ const Logo = () => (
         {/* Text */}
         <div className="flex flex-col">
           <h1
-            className="montserrat font-extrabold text-xl md:text-3xl 
-            text-white tracking-wide"
+            className="font-serif font-bold text-xl md:text-3xl 
+            text-stone-100 tracking-widest uppercase"
           >
             {company_name}
           </h1>
 
-          <p className="text-xs md:text-sm text-yellow-300 italic">
+          <p className="text-xs md:text-sm text-emerald-400 italic font-serif tracking-wider mt-0.5">
             Trusted Guidance Services
           </p>
 
-          <p className="text-xs md:text-sm text-gray-300 mt-2 leading-relaxed max-w-[360px]">
+          {/* <p className="text-xs md:text-sm text-stone-400 mt-2 leading-relaxed max-w-[360px] font-light tracking-wide">
             No. 34, 7th Cross, Vijay Nagar
             <br />
             Bilekahalli, Bengaluru – 560076
             <br />
             Karnataka, India
             <br />
-            <span className="text-yellow-400 font-semibold">
+            <span className="text-emerald-400 font-medium">
               📞 {phone_number}
             </span>
-          </p>
+          </p> */}
         </div>
       </div>
 
@@ -75,7 +75,7 @@ const Menu = () => {
   return (
     <div>
       {/* Desktop Menu */}
-      <ul className="hidden lg:flex gap-8 font-medium text-gray-100 montserrat text-lg">
+      <ul className="hidden lg:flex gap-8 font-serif font-medium text-stone-300 text-base tracking-widest uppercase">
         <NavLink to="/">Home</NavLink>
         <NavLink to="/about">About</NavLink>
         <NavLink to="/services">Services</NavLink>
@@ -84,10 +84,10 @@ const Menu = () => {
 
       {/* Mobile Menu Button */}
       <button
-        className="lg:hidden p-2 border rounded bg-orange-500 transition duration-300"
+        className="lg:hidden p-2 border border-emerald-700/50 rounded-lg bg-emerald-900/40 hover:bg-emerald-800/50 transition duration-300"
         onClick={() => setOpen(!open)}
       >
-        <MenuIcon className="w-6 h-6 text-white" strokeWidth={2} />
+        <MenuIcon className="w-6 h-6 text-emerald-300" strokeWidth={2} />
       </button>
 
       {open && <MobileMenu setOpen={setOpen} />}
@@ -105,10 +105,10 @@ const NavLink = ({
   children: React.ReactNode;
 }) => (
   <Link to={to} className="relative group cursor-pointer">
-    <span className="transition-colors duration-300 group-hover:text-yellow-400">
+    <span className="transition-colors duration-300 group-hover:text-emerald-400">
       {children}
     </span>
-    <span className="absolute left-0 -bottom-1 w-0 h-[2px] bg-yellow-400 transition-all duration-300 group-hover:w-full"></span>
+    <span className="absolute left-0 -bottom-1 w-0 h-[1px] bg-emerald-400 transition-all duration-300 group-hover:w-full"></span>
   </Link>
 );
 
@@ -118,25 +118,25 @@ const MobileMenu = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
   return (
     <div
       className="fixed inset-0 z-[9999]
-      bg-gradient-to-b from-black via-purple-950 to-indigo-950
+      bg-gradient-to-b from-stone-950 via-neutral-900 to-stone-950
       px-6 py-8 flex flex-col"
     >
       {/* Top Bar */}
-      <div className="flex items-center justify-between border-b border-white/10 pb-4">
-        <h1 className="text-2xl font-extrabold text-yellow-400 tracking-wide">
+      <div className="flex items-center justify-between border-b border-emerald-800/30 pb-4">
+        <h1 className="text-2xl font-serif font-bold text-stone-100 tracking-widest uppercase">
           {company_name}
         </h1>
 
         <button
           onClick={() => setOpen(false)}
-          className="p-2 rounded-full bg-yellow-400 hover:bg-yellow-500 transition"
+          className="p-2 rounded-full border border-emerald-700/50 bg-emerald-900/30 hover:bg-emerald-800/50 transition"
         >
-          <X className="w-6 h-6 text-black" />
+          <X className="w-6 h-6 text-emerald-300" />
         </button>
       </div>
 
       {/* Navigation Links */}
-      <ul className="flex flex-col gap-5 mt-8 text-white text-lg font-semibold">
+      <ul className="flex flex-col gap-2 mt-8 text-stone-300 font-serif tracking-widest uppercase">
         {[
           { name: "Home", path: "/" },
           { name: "About", path: "/about" },
@@ -147,7 +147,7 @@ const MobileMenu = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
             key={item.name}
             to={item.path}
             onClick={() => setOpen(false)}
-            className="py-3 px-4 rounded-xl hover:bg-white/10 hover:text-yellow-400 transition"
+            className="py-3 px-4 rounded-xl border border-transparent hover:border-emerald-800/40 hover:bg-emerald-900/20 hover:text-emerald-400 transition text-lg"
           >
             {item.name}
           </Link>
@@ -155,28 +155,28 @@ const MobileMenu = ({ setOpen }: { setOpen: (open: boolean) => void }) => {
       </ul>
 
       {/* CTA Section */}
-      <div className="mt-auto space-y-4 pt-8 border-t border-white/10">
+      <div className="mt-auto space-y-4 pt-8 border-t border-emerald-800/30">
         {/* Call Button */}
         <a
           href={`tel:${phone_number}`}
           className="flex items-center justify-center gap-2 w-full
-          bg-yellow-400 text-black py-3 rounded-full font-bold
-          hover:bg-yellow-500 transition"
+          bg-emerald-700 text-stone-100 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm
+          hover:bg-emerald-600 transition shadow-lg shadow-emerald-900/40"
         >
-          <Phone size={18} />
+          <Phone size={16} />
           Contact Us
         </a>
 
-        {/* WhatsApp Button (Safe Prefilled Message) */}
+        {/* WhatsApp Button */}
         <a
           href={`https://wa.me/${whatsapp_number}?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20your%20services.`}
           target="_blank"
           rel="noopener noreferrer"
           className="flex items-center justify-center gap-2 w-full
-          bg-green-500 text-white py-3 rounded-full font-bold
-          hover:bg-green-600 transition"
+          border border-emerald-700/60 text-emerald-400 py-3 rounded-full font-serif font-semibold tracking-widest uppercase text-sm
+          hover:bg-emerald-900/30 transition"
         >
-          <MessageCircle size={18} />
+          <MessageCircle size={16} />
           WhatsApp
         </a>
       </div>

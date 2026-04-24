@@ -41,49 +41,77 @@ const services = [
 
 export default function Services() {
   return (
-    <div className="relative bg-gradient-to-br from-purple-100 via-sky-50 to-white py-24 px-6 overflow-hidden">
-      <div className="absolute top-10 -left-16 w-72 h-72 bg-fuchsia-300/30 rounded-full blur-[100px] z-0"></div>
-      <div className="absolute bottom-20 right-0 w-96 h-96 bg-cyan-300/30 rounded-full blur-[120px] z-0"></div>
+    <div className="relative bg-gradient-to-br from-stone-950 via-neutral-900 to-stone-950 py-24 px-6 overflow-hidden">
+      {/* Background glows */}
+      <div className="absolute top-10 -left-16 w-72 h-72 bg-emerald-900/15 rounded-full blur-[100px] z-0"></div>
+      <div className="absolute bottom-20 right-0 w-96 h-96 bg-stone-800/20 rounded-full blur-[120px] z-0"></div>
 
       {/* Heading */}
       <div className="text-center max-w-3xl mx-auto mb-20 relative z-10">
-        <h2 className="text-5xl font-extrabold bg-gradient-to-r from-violet-600 via-fuchsia-600 to-pink-600 bg-clip-text text-transparent drop-shadow-lg tracking-tight">
+        {/* Eyebrow */}
+        <p className="text-emerald-400 font-serif text-xs tracking-[0.3em] uppercase mb-3">
+          What We Offer
+        </p>
+
+        <h2 className="text-4xl md:text-5xl font-serif font-bold text-stone-100 tracking-widest uppercase">
           Our Consultation Services
         </h2>
-        <p className="text-gray-700 mt-6 text-lg md:text-xl leading-relaxed">
+
+        {/* Divider */}
+        <div className="w-16 h-[1px] bg-emerald-500 mx-auto my-5"></div>
+
+        <p className="text-stone-400 font-light tracking-wide text-base md:text-lg leading-relaxed">
           Professional consultation sessions designed to provide clarity,
           structured discussion, and thoughtful guidance.
         </p>
       </div>
 
       {/* Services Grid */}
-      <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-10 relative z-10">
+      <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10">
         {services.map((service, idx) => (
           <div
             key={idx}
-            className="group relative bg-white/50 backdrop-blur-xl rounded-3xl ring-1 ring-violet-200 shadow-2xl overflow-hidden transition-all duration-300 hover:scale-[1.02]"
+            className="group relative bg-stone-900 border border-emerald-800/30
+            rounded-2xl shadow-lg shadow-black/30 overflow-hidden
+            hover:border-emerald-600/50 hover:shadow-emerald-900/20
+            transition-all duration-300"
           >
+            {/* Image */}
             <div className="relative h-60 overflow-hidden">
               <img
                 src={service.img}
                 alt={service.name}
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-stone-950/20 to-transparent"></div>
             </div>
 
-            <div className="p-6 flex flex-col h-full">
-              <h3 className="text-2xl font-bold text-violet-700 mb-3">
+            {/* Content */}
+            <div className="p-6 flex flex-col">
+              {/* Top accent */}
+              <div className="w-6 h-[1px] bg-emerald-500 mb-4"></div>
+
+              <h3 className="font-serif font-bold text-stone-100 tracking-widest uppercase text-base mb-3">
                 {service.name}
               </h3>
-              <p className="text-gray-600 flex-grow leading-relaxed">
+              <p className="text-stone-400 font-light tracking-wide text-sm leading-relaxed flex-grow">
                 {service.desc}
               </p>
 
-              <div className="mt-6 flex gap-3">
+              {/* Divider */}
+              <div className="w-full h-[1px] bg-emerald-800/30 my-5"></div>
+
+              {/* Buttons */}
+              <div className="flex gap-3">
                 <a href={`tel:${phone_number}`} className="flex-1">
-                  <button className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-violet-600 to-pink-600 text-white px-4 py-2 rounded-xl shadow-md transition">
-                    <Phone size={18} /> Contact
+                  <button
+                    className="w-full flex items-center justify-center gap-2
+                    bg-emerald-700 hover:bg-emerald-600
+                    text-stone-100 font-serif text-xs tracking-widest uppercase
+                    px-4 py-2.5 rounded-full shadow-md shadow-emerald-900/30
+                    transition-colors duration-300"
+                  >
+                    <Phone size={14} /> Contact
                   </button>
                 </a>
 
@@ -93,8 +121,14 @@ export default function Services() {
                   rel="noopener noreferrer"
                   className="flex-1"
                 >
-                  <button className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2 rounded-xl shadow-md transition">
-                    <MessageCircle size={18} /> WhatsApp
+                  <button
+                    className="w-full flex items-center justify-center gap-2
+                    border border-emerald-700/50 text-emerald-400
+                    font-serif text-xs tracking-widest uppercase
+                    px-4 py-2.5 rounded-full
+                    hover:bg-emerald-900/20 transition-colors duration-300"
+                  >
+                    <MessageCircle size={14} /> WhatsApp
                   </button>
                 </a>
               </div>

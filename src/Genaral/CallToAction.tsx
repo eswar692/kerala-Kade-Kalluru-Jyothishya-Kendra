@@ -4,7 +4,7 @@ import { phone_number, whatsapp_number } from "./secrete";
 
 const CallToAction = () => {
   return (
-    <div className="w-full fixed bottom-6 left-0 flex gap-4 px-4 z-50 lg:hidden">
+    <div className="w-full fixed bottom-6 left-0 flex gap-3 px-4 z-50 lg:hidden">
       <WhatsappBtn />
       <CallBtn />
     </div>
@@ -19,14 +19,19 @@ const WhatsappBtn = () => {
       href={`https://wa.me/${whatsapp_number}?text=Hello%20Astro%20Honest%20Center`}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex-1 flex items-center justify-center gap-3 bg-gradient-to-r from-green-500 via-green-600 to-teal-500 text-white font-bold rounded-2xl shadow-2xl px-5 py-3 text-sm montserrat relative overflow-hidden hover:scale-105 transition-transform duration-300"
-      animate={{ y: [0, -6, 0], scale: [1, 1.08, 1] }}
-      transition={{ repeat: Infinity, duration: 1.2, ease: "easeInOut" }}
+      className="flex-1 flex items-center justify-center gap-2
+        border border-emerald-600/60 bg-stone-950/90 backdrop-blur-md
+        text-emerald-400 font-serif font-semibold text-xs tracking-widest uppercase
+        rounded-2xl shadow-xl shadow-black/40 px-5 py-3
+        relative overflow-hidden
+        hover:bg-emerald-900/30 transition-colors duration-300"
+      animate={{ y: [0, -4, 0] }}
+      transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
     >
-      {/* Neon Glow */}
-      <span className="absolute inset-0 rounded-2xl bg-green-400/30 blur-xl animate-ping"></span>
-      <MessagesSquare className="w-5 h-5 relative z-10" />
-      <span className="relative z-10">Whatsapp</span>
+      {/* Subtle emerald glow */}
+      <span className="absolute inset-0 rounded-2xl bg-emerald-500/5 blur-lg"></span>
+      <MessagesSquare className="w-4 h-4 relative z-10" />
+      <span className="relative z-10">WhatsApp</span>
     </motion.a>
   );
 };
@@ -37,13 +42,22 @@ const CallBtn = () => {
       href={`tel:${phone_number}`}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex-1 flex items-center justify-center gap-3 bg-gradient-to-r from-yellow-400 via-orange-400 to-red-500 text-white font-bold rounded-2xl shadow-2xl px-5 py-3 text-sm montserrat relative overflow-hidden hover:scale-105 transition-transform duration-300"
-      animate={{ y: [0, -6, 0], scale: [1, 1.08, 1] }}
-      transition={{ repeat: Infinity, duration: 1.2, ease: "easeInOut" }}
+      className="flex-1 flex items-center justify-center gap-2
+        bg-emerald-700 hover:bg-emerald-600
+        text-stone-100 font-serif font-semibold text-xs tracking-widest uppercase
+        rounded-2xl shadow-xl shadow-emerald-900/50 px-5 py-3
+        relative overflow-hidden transition-colors duration-300"
+      animate={{ y: [0, -4, 0] }}
+      transition={{
+        repeat: Infinity,
+        duration: 2,
+        ease: "easeInOut",
+        delay: 0.3,
+      }}
     >
-      {/* Neon Glow */}
-      <span className="absolute inset-0 rounded-2xl bg-yellow-400/30 blur-xl animate-ping"></span>
-      <PhoneCall className="w-5 h-5 relative z-10" />
+      {/* Subtle inner glow */}
+      <span className="absolute inset-0 rounded-2xl bg-emerald-400/10 blur-md"></span>
+      <PhoneCall className="w-4 h-4 relative z-10" />
       <span className="relative z-10">Call Now</span>
     </motion.a>
   );
